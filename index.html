@@ -222,6 +222,108 @@
             margin-top: 0.4rem;
         }
 
+        /* Contact Card - Data Class Style */
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            line-height: 1.9;
+            width: 100%;
+            max-width: 440px;
+            animation: fadeSlideUp 1s ease-out 0.3s both;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-light);
+            box-shadow: 0 20px 60px -20px rgba(34, 211, 238, 0.08);
+        }
+
+        .contact-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .contact-card-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 0.75rem;
+        }
+
+        .contact-card-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-light);
+        }
+
+        .contact-card-dot:nth-child(1) { background: #ef4444; }
+        .contact-card-dot:nth-child(2) { background: #eab308; }
+        .contact-card-dot:nth-child(3) { background: #22c55e; }
+
+        .contact-card-body {
+            padding: 1.25rem 1.5rem;
+            overflow-x: auto;
+        }
+
+        .code-line {
+            white-space: pre;
+        }
+
+        .code-keyword {
+            color: var(--accent);
+        }
+
+        .code-class-name {
+            color: var(--accent-warm);
+        }
+
+        .code-type {
+            color: var(--accent-warm);
+        }
+
+        .code-property {
+            color: var(--text-primary);
+        }
+
+        .code-string {
+            color: var(--accent-green);
+        }
+
+        .code-string a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .code-string a:hover {
+            opacity: 0.75;
+            text-decoration: underline;
+        }
+
+        .code-punct {
+            color: var(--text-muted);
+        }
+
+        .code-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
         /* Floating Logos Animation */
         .floating-logos {
             position: relative;
@@ -961,7 +1063,12 @@
 
             .hero-animation {
                 order: -1;
-                height: 350px;
+                height: auto;
+            }
+
+            .contact-card {
+                max-width: 400px;
+                margin: 0 auto;
             }
 
             .hero-description {
@@ -1018,6 +1125,15 @@
                 padding: 7rem 1.5rem 4rem;
             }
 
+            .contact-card {
+                font-size: 0.72rem;
+                max-width: 100%;
+            }
+
+            .contact-card-body {
+                padding: 1rem 1rem;
+            }
+
             .hero-stats {
                 flex-direction: column;
                 gap: 1.5rem;
@@ -1054,48 +1170,34 @@
         </ul>
     </nav>
 
-    <!-- HERO with Floating Logos -->
+    <!-- HERO with Contact Card -->
     <section class="hero">
         <div class="hero-animation">
-            <div class="floating-logos">
-                <!-- Connection lines -->
-                <svg class="logo-connections" viewBox="0 0 400 400">
-                    <line x1="100" y1="80" x2="240" y2="50"/>
-                    <line x1="100" y1="80" x2="50" y2="160"/>
-                    <line x1="240" y1="50" x2="300" y2="140"/>
-                    <line x1="50" y1="160" x2="120" y2="260"/>
-                    <line x1="300" y1="140" x2="260" y2="240"/>
-                    <line x1="120" y1="260" x2="200" y2="320"/>
-                    <line x1="260" y1="240" x2="200" y2="320"/>
-                </svg>
-                
-                <div class="floating-logo logo-kotlin">
-                    <div class="logo-icon">Kt</div>
-                    <span class="logo-label">Kotlin</span>
+            <div class="contact-card">
+                <div class="contact-card-header">
+                    <div class="contact-card-dots">
+                        <span class="contact-card-dot"></span>
+                        <span class="contact-card-dot"></span>
+                        <span class="contact-card-dot"></span>
+                    </div>
+                    ContactCard.kt
                 </div>
-                <div class="floating-logo logo-aws">
-                    <div class="logo-icon">AWS</div>
-                    <span class="logo-label">AWS</span>
-                </div>
-                <div class="floating-logo logo-vue">
-                    <div class="logo-icon">Vue</div>
-                    <span class="logo-label">Vue</span>
-                </div>
-                <div class="floating-logo logo-react">
-                    <div class="logo-icon">⚛</div>
-                    <span class="logo-label">React</span>
-                </div>
-                <div class="floating-logo logo-spring">
-                    <div class="logo-icon">🍃</div>
-                    <span class="logo-label">Spring</span>
-                </div>
-                <div class="floating-logo logo-docker">
-                    <div class="logo-icon">🐳</div>
-                    <span class="logo-label">Docker</span>
-                </div>
-                <div class="floating-logo logo-terraform">
-                    <div class="logo-icon">TF</div>
-                    <span class="logo-label">Terraform</span>
+                <div class="contact-card-body">
+                    <div class="code-line"><span class="code-keyword">data class</span> <span class="code-class-name">Engineer</span><span class="code-punct">(</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">name</span><span class="code-punct">:</span> <span class="code-type">String</span> <span class="code-punct">=</span> <span class="code-string">"Skadush"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">role</span><span class="code-punct">:</span> <span class="code-type">String</span></div>
+                    <div class="code-line">        <span class="code-punct">=</span> <span class="code-string">"Software Engineer"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">email</span><span class="code-punct">:</span> <span class="code-type">String</span></div>
+                    <div class="code-line">        <span class="code-punct">=</span> <span class="code-string">"<a href="mailto:info@skadush.co.za">info@skadush.co.za</a>"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">github</span><span class="code-punct">:</span> <span class="code-type">String</span></div>
+                    <div class="code-line">        <span class="code-punct">=</span> <span class="code-string">"<a href="https://github.com/mskadush" target="_blank">@mskadush</a>"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">linkedin</span><span class="code-punct">:</span> <span class="code-type">String</span></div>
+                    <div class="code-line">        <span class="code-punct">=</span> <span class="code-string">"<a href="https://linkedin.com/in/mskadush" target="_blank">@mskadush</a>"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">    <span class="code-keyword">val</span> <span class="code-property">stack</span><span class="code-punct">:</span> <span class="code-type">List&lt;String&gt;</span> <span class="code-punct">=</span> <span class="code-keyword">listOf</span><span class="code-punct">(</span></div>
+                    <div class="code-line">        <span class="code-string">"Kotlin"</span><span class="code-punct">,</span> <span class="code-string">"Spring"</span><span class="code-punct">,</span> <span class="code-string">"React"</span><span class="code-punct">,</span></div>
+                    <div class="code-line">        <span class="code-string">"AWS"</span><span class="code-punct">,</span> <span class="code-string">"Docker"</span></div>
+                    <div class="code-line">    <span class="code-punct">)</span></div>
+                    <div class="code-line"><span class="code-punct">)</span><span class="code-cursor"></span></div>
                 </div>
             </div>
         </div>
